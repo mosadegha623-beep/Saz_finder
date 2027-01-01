@@ -34,7 +34,7 @@ body.playing .eq i{animation:eq .7s ease-in-out infinite alternate}
 .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
 button{background:var(--card);animation:up .35s both;transition:transform .15s,background .2s,color .2s}
 #opts button:nth-child(2){animation-delay:.06s}#opts button:nth-child(3){animation-delay:.12s}#opts button:nth-child(4){animation-delay:.18s}#opts button:nth-child(n+5){animation-delay:.24s}
-button:hover{background:var(--accent);color:var(--on)}button:active{transform:scale(.93)}
+@media(hover:hover){button:hover{background:var(--accent);color:var(--on)}}button:active{transform:scale(.93)}
 .bar{overflow:hidden}.bar i{background:linear-gradient(90deg,#7c5cff,#ff5c93);transition:width .6s}
 .radar{transform-origin:160px 140px;animation:grow 1.1s .2s cubic-bezier(.2,1.3,.4,1) both}
 .conf{position:fixed;top:-12px;width:8px;height:14px;pointer-events:none;animation:fall 2.6s ease-in forwards}
@@ -53,6 +53,26 @@ button:hover{background:var(--accent);color:var(--on)}button:active{transform:sc
 #pet.walk{animation:waddle .35s ease-in-out infinite alternate}#pet.bored{animation:sigh 2s ease-in-out infinite}#pet.sleep{animation:sigh 3.5s ease-in-out infinite;opacity:.85}
 #pet.walk .sm,#pet.bored .sd,#pet.sleep .id{display:block}#pet.walk .id,#pet.bored .id{display:none}#pet.sleep .eye{animation:none;transform:scaleY(.1)}
 @keyframes waddle{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-8px)}}@keyframes sigh{50%{transform:scale(1.06,.92) translateY(4px)}}
+#pet{width:88px;touch-action:none}#pet .arm{transform-box:fill-box;transform-origin:100% 0;transition:transform .3s}#pet .arm.r{transform-origin:0 0}#pet .pu{transition:transform .15s}
+#pet.wave .arm.r{animation:wave .35s ease-in-out 6 alternate}#pet.happy .arm.l,#pet.wow .arm.l,#pet.dance .arm.l{animation:armL .3s ease-in-out infinite alternate}#pet.happy .arm.r,#pet.wow .arm.r,#pet.dance .arm.r{animation:armR .3s ease-in-out infinite alternate}
+#pet.walk .leg.l{animation:step .3s infinite alternate}#pet.walk .leg.r{animation:step .3s -.3s infinite alternate}#pet.hop{animation:jump .5s 2}#pet.peek{animation:peek 1.6s}
+.fly{position:fixed;z-index:19;pointer-events:none;font-size:1.2rem;animation:fly 1.4s ease-out forwards}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}.bg b{position:absolute;bottom:-60px;color:var(--accent);opacity:.18;font-weight:400;animation:rise linear infinite}
+.bg u{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(60px);opacity:.22;background:var(--accent);animation:drift 16s ease-in-out infinite alternate}.bg u+u{background:var(--warm,#ff8a5c);right:-20vmax;bottom:-20vmax;animation-delay:-8s}
+#opts button{background:var(--card);border-color:var(--accent)}
+@keyframes wave{from{transform:rotate(-40deg)}to{transform:rotate(-130deg)}}@keyframes armL{from{transform:rotate(20deg)}to{transform:rotate(110deg)}}@keyframes armR{from{transform:rotate(-20deg)}to{transform:rotate(-110deg)}}@keyframes step{to{transform:translateY(-7px)}}
+@keyframes peek{30%{transform:rotate(-20deg) translateX(-8px)}70%{transform:rotate(20deg) translateX(8px)}}@keyframes fly{to{transform:translate(var(--x),-110px) rotate(40deg);opacity:0}}@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}@keyframes drift{to{transform:translate(18vw,14vh) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.bg b,.fly{display:none}}
+main{padding-bottom:170px!important}.m,#opts{scroll-margin-bottom:170px}html{scroll-padding-bottom:170px}
+#bub{font-size:.8rem!important;line-height:1.6;max-height:104px;overflow:hidden;border-radius:14px!important}
+.dock{position:fixed;left:0;right:0;bottom:0;height:125px;z-index:15;pointer-events:none;background:linear-gradient(transparent,var(--bg) 45%)}
+.hero{display:block;width:100%;margin:6px 0 10px;border-radius:22px;box-shadow:0 12px 30px #0003}
+.hero .wv{animation:wv 4s linear infinite}.hero .wv.b{animation-duration:6s}.hero .nt text{animation:note 2.6s ease-in-out infinite alternate}.hero .nt text+text{animation-delay:-1.2s}
+@keyframes wv{to{transform:translateX(60px)}}@keyframes note{to{transform:translateY(12px)}}
+.stages{display:flex;gap:6px}.stages span{flex:1;text-align:center;font-size:.72rem;padding:5px 2px;border-radius:12px;background:var(--card);opacity:.55;transition:.4s}.stages span.on{opacity:1;background:var(--accent);color:var(--on);transform:scale(1.07)}.stages span.done{opacity:.9;box-shadow:inset 0 -3px var(--accent)}
+.m:not(.u){background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-inline-start:4px solid var(--accent)}
+#opts button{padding:11px 18px;border-radius:16px;box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 35%,transparent)}#opts button:active{box-shadow:none;transform:translateY(4px)}
+h1{text-align:center}main>p{text-align:center}.eq{justify-content:center}
 </style>
 </head>
 <body>
@@ -60,13 +80,23 @@ button:hover{background:var(--accent);color:var(--on)}button:active{transform:sc
 <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <h1>سازِ من کدومه؟</h1>
 <p>یه گفت‌وگوی چندمرحله‌ای با آزمون شنیداری. هدفون بذار.</p>
+<svg class="hero" viewBox="0 0 360 120" aria-hidden="true" direction="ltr"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5b3fd1"/><stop offset=".55" stop-color="#d9488b"/><stop offset="1" stop-color="#ff9f45"/></linearGradient></defs>
+<rect width="360" height="120" rx="22" fill="url(#hg)"/>
+<path class="wv" d="M-60 88q30-22 60 0t60 0 60 0 60 0 60 0 60 0 60 0v40h-420z" fill="#fff" opacity=".18"/><path class="wv b" d="M-60 98q30-18 60 0t60 0 60 0 60 0 60 0 60 0 60 0v30h-420z" fill="#fff" opacity=".22"/>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+<g transform="translate(44 58) rotate(35)"><ellipse cy="16" rx="17" ry="19" fill="#fff" fill-opacity=".9"/><ellipse cy="-6" rx="12" ry="13" fill="#fff" fill-opacity=".9"/><circle cy="9" r="5" fill="#d9488b" stroke="none"/><path d="M0-18v-30" stroke-width="6"/></g>
+<g transform="translate(180 55)"><ellipse rx="34" ry="11"/><path d="M-34 0v26c0 15 68 15 68 0V0M-18 10v26M18 10v26M-52-24l36 22M52-24L16-2"/></g>
+<g transform="translate(284 30)"><rect width="56" height="46" rx="6" fill="#fff" fill-opacity=".92" stroke="none"/><path d="M11 0v30M22 0v30M34 0v30M45 0v30" stroke="#3b2a7a" stroke-width="6" stroke-linecap="butt"/></g></g>
+<g class="nt" fill="#fff" font-size="22"><text x="98" y="36">♪</text><text x="240" y="30">♫</text><text x="118" y="70">♬</text></g></svg>
+<div class="stages"><span>👋 آشنایی</span><span>🎨 سلیقه</span><span>🎧 آزمون</span><span>🏆 نتیجه</span></div>
 <div class="bar"><i id="bar"></i></div>
 <div id="chat" aria-live="polite"></div>
 <div id="opts"></div>
 </main>
-<div id="bub" hidden></div><div id="pet" aria-hidden="true"><svg viewBox="0 0 100 110">
+<div class="dock"></div><div id="bub" hidden></div><div id="pet" aria-hidden="true"><svg viewBox="0 0 100 110">
 <path d="M68 62V12q22 4 24 26-10-12-24-10" fill="#7c5cff" stroke="#7c5cff" stroke-width="6" stroke-linejoin="round"/>
-<ellipse cx="45" cy="74" rx="36" ry="32" fill="#8b6dff"/><ellipse class="eye" cx="33" cy="68" rx="6" ry="8" fill="#fff"/><ellipse class="eye" cx="57" cy="68" rx="6" ry="8" fill="#fff"/><circle cx="34" cy="70" r="3.5" fill="#231b45"/><circle cx="56" cy="70" r="3.5" fill="#231b45"/>
+<g stroke="#6d4fe0" stroke-width="7" stroke-linecap="round" fill="none"><path class="arm l" d="M14 78Q2 82 3 92"/><path class="arm r" d="M76 78q12 4 11 14"/><path class="leg l" d="M32 101v9h-7"/><path class="leg r" d="M58 101v9h7"/></g>
+<ellipse cx="45" cy="74" rx="36" ry="32" fill="#8b6dff"/><ellipse class="eye" cx="33" cy="68" rx="6" ry="8" fill="#fff"/><ellipse class="eye" cx="57" cy="68" rx="6" ry="8" fill="#fff"/><circle class="pu" cx="34" cy="70" r="3.5" fill="#231b45"/><circle class="pu" cx="56" cy="70" r="3.5" fill="#231b45"/>
 <circle cx="22" cy="82" r="5" fill="#ff7aa8" opacity=".8"/><circle cx="68" cy="82" r="5" fill="#ff7aa8" opacity=".8"/>
 <g fill="none" stroke="#231b45" stroke-width="3.5" stroke-linecap="round"><path class="id" d="M38 85q7 5 14 0"/><path class="sm" d="M34 83q11 17 22 0z" fill="#231b45"/><path class="sd" d="M38 91q7-8 14 0"/><circle class="wo" cx="45" cy="88" r="6" fill="#231b45"/></g></svg></div>
 <script>
@@ -87,25 +117,26 @@ function add(t,u){const d=document.createElement('div');d.className='m'+(u?' u':
 function say(t,u){if(u){log.push('↳ '+t);return add(t,u)}chain=chain.then(()=>new Promise(r=>{const w=document.createElement('div');w.className='m';w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';chat.append(w);w.scrollIntoView({block:'nearest'});setTimeout(()=>{w.remove();add(t);r()},Math.min(1300,300+t.length*9))}))}
 function btns(l){opts.innerHTML='';chain=chain.then(()=>{opts.innerHTML='';l.forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;opts.append(b)});opts.scrollIntoView({block:'nearest'})})}
 function ask(t,a){say(t);btns(a.map(([x,f])=>[x,()=>{opts.innerHTML='';say(x,1);mood('happy');f()}]))}
-function field(ph,mode,done){chain=chain.then(()=>{opts.innerHTML='';const i=document.createElement('input');i.placeholder=ph;i.inputMode=mode;const b=document.createElement('button');b.textContent='ادامه';const go=()=>done(i.value.trim());b.onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()};opts.append(i);opts.append(b)})}
-const step=p=>$('bar').style.width=p+'%',digits=v=>v.replace(/[۰-۹٠-٩]/g,d=>d.charCodeAt(0)&15);
+function field(ph,mode,done){chain=chain.then(()=>{opts.innerHTML='';const i=document.createElement('input');i.placeholder=ph;i.inputMode=mode;const b=document.createElement('button');b.textContent='ادامه';let used=false;const go=()=>{if(used)return;used=true;if(done(i.value.trim())===false)used=false;else if(opts.contains&&opts.contains(i))opts.innerHTML=''};b.onclick=go;i.onkeydown=e=>{if(e.key=='Enter')go()};opts.append(i);opts.append(b)})}
+const step=p=>{$('bar').style.width=p+'%';paint(p)},digits=v=>v.replace(/[۰-۹٠-٩]/g,d=>d.charCodeAt(0)&15);
 /* صدا */
 const P=new Audio();
-function audio(){ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume()}
+function audio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){};ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume()}
 function stop(){runId++;glow(0);P.pause();live.forEach(x=>{try{x.stop()}catch(e){}});live=[]}
 function load(n){return cache[n]||(cache[n]=new Promise((ok,no)=>ctx.decodeAudioData(Uint8Array.from(atob(ONE[n]),c=>c.charCodeAt(0)).buffer,ok,no)))}
 async function events(list){audio();stop();const id=runId,b={};for(const[n]of list)b[n]=await load(n);if(id!=runId)return;const t0=ctx.currentTime+.1;glow(Math.max(...list.map(x=>x[1]+(x[3]||1.2))));
 list.forEach(([n,at,semi=0,len=1.2,vol=.8])=>{const x=ctx.createBufferSource(),g=ctx.createGain();x.buffer=b[n];x.playbackRate.value=2**(semi/12);g.gain.setValueAtTime(vol,t0+at);g.gain.setValueAtTime(vol,t0+at+len*.8);g.gain.linearRampToValueAtTime(0,t0+at+len);x.connect(g);g.connect(ctx.destination);x.start(t0+at);x.stop(t0+at+len);live.push(x)})}
-function playFile(f){stop();P.src=AU[f];glow(12);P.play().catch(()=>say('صدا پخش نشد، دوباره بزن.'))}
+async function hit(){audio();const x=ctx.createBufferSource();x.buffer=await load('snare');x.connect(ctx.destination);x.start()}
+function playFile(f){stop();P.src=AU[f];P.onended=()=>glow(0);glow(12);P.play().catch(()=>say('صدا پخش نشد، دوباره بزن.'))}
 /* گیتار تست‌ها (egtr) فقط در سازشناسی؛ ترک rock فقط در سبک‌ها */
-function track(key){const c=Object.keys(AU).filter(k=>k.startsWith(key)).length;let prev=last[key];try{if(prev==null)prev=+localStorage.getItem('saz-'+key)}catch(e){}let i=rnd(c);if(c>1&&i===prev)i=(i+1+rnd(c-1))%c;last[key]=i;try{localStorage.setItem('saz-'+key,i)}catch(e){}return key+i}
+function track(key){const c=Object.keys(AU).filter(k=>k.startsWith(key)).length;let prev=last[key];try{if(prev==null)prev=parseInt(localStorage.getItem('saz-'+key))}catch(e){}let i=rnd(c);if(c>1&&i===prev)i=(i+1+rnd(c-1))%c;last[key]=i;try{localStorage.setItem('saz-'+key,i)}catch(e){}return key+i}
 const SC=[[0,2,4,5,7,9,11],[0,2,3,5,7,8,10],[0,2,4,7,9,12]];
 function randTune(len){const s=SC[rnd(3)],shift=rnd(7)-3;let i=rnd(s.length);return Array.from({length:len},()=>{i=Math.max(0,Math.min(s.length-1,i+rnd(5)-2));return s[i]+shift})}
 function playInst(n){if(n=='egtr'){playFile(track('egtr'));return}const d=.28+Math.random()*.22,ev=[];randTune(6+rnd(3)).forEach((p,i)=>{if(n=='santur')for(let r=0;r<3;r++)ev.push([n,i*d+r*d/3,p,.5,r?.5:.8]);else ev.push([n,i*d,p,d*1.5])});events(ev)}
 /* شروع */
-function start(){mood('happy','سلام! من «نُتی»‌ام 🎵',4000);say(V('hi','سلام! 👋 خوش اومدی.|سلام رفیق! 🌿 خوشحالم که اینجایی.|به‌به، یه علاقه‌مند به موسیقی! سلام 👋'));say('اول بگو اسمت چیه؟');field('اسمت','text',v=>{if(!v)return;name=v.slice(0,30);say(name,1);mood('happy','چه اسم قشنگی!');say(V('nm','خوشبختم '+name+'!|'+name+'، چه اسم خوبی. خوشبختم!|سلام ویژه به '+name+' 🌟'));ageQ()})}
-function ageQ(){say('چند سالته؟');field('سن','numeric',v=>{const n=+digits(v);if(n===2548&&name.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/آ/g,'ا').replace(/\s+/g,'')==='علیاقا')return admin();if(!(n>=4&&n<=99))return;age=n;say(fa(n),1);say(n<13?'چه عالی که از الان شروع می‌کنی! یه بزرگ‌تر هم کنارت باشه.':n<20?V('a1','بهترین سن برای یاد گرفتنه!|ذهنت الان مثل اسفنجه، عالیه.'):n<35?V('a2','عالیه، با برنامه‌ی منظم حسابی جلو می‌ری.|سن خوبیه؛ هم انرژی داری هم تمرکز.'):V('a3','موسیقی سن نمی‌شناسه.|تجربه‌ی زندگیت تو احساس موسیقی کمکت می‌کنه.'));about()})}
-function about(){say(name+'، قبل از شروع یه چیزی بگم 🎼');say('موسیقی یه زبونه. هیچ‌کس با بلد بودنش به دنیا نمیاد؛ با شنیدن، تکرار و تمرین کوتاه ولی منظم یاد گرفته می‌شه.');say('مسیرش معمولاً اینه: آشنا شدن گوش، گرفتن ضرب، دست گرفتن ساز، اولین قطعه و بعد کم‌کم سبک خودت.');say('هر کسی یه نقطه‌ی شروع قوی داره. کار ما پیدا کردن مال توئه.');btns([['بزن بریم 🚀',goalQ]])}
+function start(){mood('happy','سلام! من «نُتی»‌ام 🎵',4000);say(V('hi','سلام! 👋 خوش اومدی.|سلام رفیق! 🌿 خوشحالم که اینجایی.|به‌به، یه علاقه‌مند به موسیقی! سلام 👋'));say('اول بگو اسمت چیه؟');field('اسمت','text',v=>{if(!v){say('اسمت رو بنویس تا ادامه بدیم 🙂');return false}name=v.slice(0,30);say(name,1);mood('happy','چه اسم قشنگی!');say(V('nm','خوشبختم '+name+'!|'+name+'، چه اسم خوبی. خوشبختم!|سلام ویژه به '+name+' 🌟'));ageQ()})}
+function ageQ(){say('چند سالته؟');field('سن','numeric',v=>{const n=+digits(v);if(n===2548&&name.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/آ/g,'ا').replace(/\s+/g,'')==='علیاقا')return admin();if(!(n>=4&&n<=99)){say('سنت رو با عدد بنویس، مثلاً ۲۰');return false}age=n;say(fa(n),1);say(n<13?'چه عالی که از الان شروع می‌کنی! یه بزرگ‌تر هم کنارت باشه.':n<20?V('a1','بهترین سن برای یاد گرفتنه!|ذهنت الان مثل اسفنجه، عالیه.'):n<35?V('a2','عالیه، با برنامه‌ی منظم حسابی جلو می‌ری.|سن خوبیه؛ هم انرژی داری هم تمرکز.'):V('a3','موسیقی سن نمی‌شناسه.|تجربه‌ی زندگیت تو احساس موسیقی کمکت می‌کنه.'));about()})}
+function about(){say(name+'، قبل از شروع یه چیزی بگم 🎼');say('موسیقی یه زبونه. هیچ‌کس با بلد بودنش به دنیا نمیاد؛ با شنیدن، تکرار و تمرین کوتاه ولی منظم یاد گرفته می‌شه.');say('مسیرش معمولاً اینه: آشنا شدن گوش، گرفتن ضرب، دست گرفتن ساز، اولین قطعه و بعد کم‌کم سبک خودت.');say('هر کسی یه نقطه‌ی شروع قوی داره. کار ما پیدا کردن مال توئه.');btns([['بزن بریم 🚀',()=>{opts.innerHTML='';goalQ()}]])}
 const GOALS=[['زدن آهنگ محبوبم','آهنگ محبوبت رو خودت بزنی','اون لحظه‌ای که آهنگ محبوبت از زیر دست خودت درمیاد، واقعاً یه چیز دیگه‌ست. از همون آهنگ می‌تونیم تمرین‌ها رو بچینیم 🎧'],['اجرا جلوی دوستام','جلوی دوستات اجرا کنی','فکرشو بکن: دورهمی، همه ساکت می‌شن و تو شروع می‌کنی به زدن 👏 برای این، چند تا قطعه‌ی جمع‌پسند اولویت توئه.'],['آرامش برای خودم','با سازت آروم بشی','یه گوشه، تو و سازت، بدون عجله 🌙 حتی ده دقیقه در روز می‌تونه وقت خودِ خودت باشه.'],['ساختن آهنگ خودم','آهنگ خودت رو بسازی','یه روز یکی می‌پرسه «این آهنگ مال کیه؟» و می‌گی خودم ✍️ کنار ساز، کم‌کم آهنگسازی هم لازمت می‌شه.']];
 function goalQ(){ask('چشماتو ببند. چند ماه دیگه داری ساز می‌زنی؛ کدوم صحنه بیشتر می‌چسبه؟',GOALS.map((g,j)=>[g[0],()=>{goal=j;say(V('gr','چه تصویر قشنگی! آخر کار برمی‌گردیم سراغش.|ثبتش کردم 📌 یادت باشه چی انتخاب کردی.|اوه، اینو دوست داشتم. نگهش دار!'));k1()}]))}
 /* آشنایی */
@@ -137,7 +168,7 @@ function beat(k,off,q){const ev=[];for(let i=0;i<8;i++)ev.push(['hat',off+i*q/2,
 function rhythm(done){let ok=0,i=0;(function n(){if(i==6)return done(ok);const slots=mix(exp==2?[.5,.75,1.5,1.75,2,2.5,3.5]:[.5,1.5,2,2.5,3.5]),k=[0,...slots.slice(0,1+rnd(2))],k2=k.slice(),same=coin(),q=60/(82+rnd(30));if(!same)k2[1]=slots.find(x=>!k.includes(x));
 quiz('ریتم '+fa(i+1)+' از ۶: دو تا ضرب یکی بودن؟',()=>events([...beat(k,0,q),...beat(k2,4*q+.8,q)]),['یکی بودن','فرق داشتن'],same?0:1,r=>{ok+=r;i++;n()})})()}
 function tap(done){say('آخریش: «پخش» رو بزن، چهار ضرب گوش کن، بعد با همون سرعت هشت بار «ضربه» بزن.');let taps=[],heard=false;const gap=480+rnd(280);
-btns([['▶ پخش',()=>{heard=true;taps=[];events([0,1,2,3].map(i=>['snare',i*gap/1000,0,.3,.9]))}],['🥁 ضربه',()=>{if(!heard)return say('اول پخشش کن.');taps.push(performance.now());events([['snare',0,0,.3,.9]]);if(taps.length==8){heard=false;opts.innerHTML='';const err=taps.slice(1).reduce((s,v,i)=>s+Math.abs(v-taps[i]-gap),0)/7,p=err<60?3:err<100?2:err<150?1:0;say(p>1?V('tp','ضرب رو عالی نگه داشتی!|مثل مترونوم!'):V('tq','ثبت شد، اینم با تمرین بهتر می‌شه.|شروع خوبی بود.'));done(p)}}]])}
+btns([['▶ پخش',()=>{heard=true;taps=[];events([0,1,2,3].map(i=>['snare',i*gap/1000,0,.3,.9]))}],['🥁 ضربه',()=>{if(!heard)return say('اول پخشش کن.');taps.push(performance.now());hit();if(taps.length==8){heard=false;opts.innerHTML='';const err=taps.slice(1).reduce((s,v,i)=>s+Math.abs(v-taps[i]-gap),0)/7,p=err<60?3:err<100?2:err<150?1:0;say(p>1?V('tp','ضرب رو عالی نگه داشتی!|مثل مترونوم!'):V('tq','ثبت شد، اینم با تمرین بهتر می‌شه.|شروع خوبی بود.'));done(p)}}]])}
 function run(kind){step(kind=='mel'?62:68);if(kind=='mel'){say(name+'، تو ملودی‌محوری! بریم سراغ آزمون گوش.');pitch(a=>memory(b=>finish('mel',(a+b)/12)))}else{say(name+'، تو ریتم‌محوری! بریم سراغ آزمون ریتم.');rhythm(a=>tap(b=>finish('rit',(a+b)/9)))}}
 function finish(kind,score){res[kind]=score;const other=kind=='mel'?'rit':'mel';if(score<.6&&!(other in res)){say('بیا اون یکی تواناییت رو هم بسنجیم.');return run(other)}report()}
 /* نتیجه */
@@ -162,8 +193,8 @@ ask('هفته‌ای چقدر می‌تونی تمرین کنی؟',['۱ تا ۲ 
 let inst='',pending=false;
 function contactQ(x){inst=x;say(V('c',x+'؟ انتخاب خفنیه!|'+x+'، خیلی بهت میاد!|به‌به، '+x+'!'));
 say('اگه دوست داری '+(age<18?'شماره یا آیدی تلگرام پدر یا مادرت':'شماره یا آیدی تلگرامت')+' رو بذار تا باهات ارتباط بگیریم. با ثبتش، نتیجه‌ی آزمونت هم برای مربی فرستاده می‌شه.');
-const get=(ph,mode,re,err)=>field(ph,mode,v=>{v=digits(v).replace(/\s/g,'');if(!re.test(v))return say(err);contact=v;pending=true;say(v,1);say(V('th','ممنون که اعتماد کردی 🙏|ثبت شد، مرسی!'));packs()});
-btns([['📱 شماره',()=>{say('شماره‌ت رو بنویس:');get('09...','tel',/^(\+98|0)9\d{9}$/,'شماره کامل نیست، دوباره ببین.')}],['✈️ آیدی تلگرام',()=>{say('آیدیت رو بنویس:');get('@username','text',/^@?[A-Za-z0-9_]{5,32}$/,'آیدی درست نیست، دوباره بنویس.')}],['نمی‌خوام',()=>{opts.innerHTML='';say('نمی‌خوام',1);say('کاملاً راحت باش 🌿');packs()}]])}
+const get=(ph,mode,re,err)=>field(ph,mode,v=>{v=digits(v).replace(/\s/g,'');if(!re.test(v)){say(err);return false}contact=v;pending=true;say(v,1);say(V('th','ممنون که اعتماد کردی 🙏|ثبت شد، مرسی!'));packs()});
+btns([['📱 شماره',()=>{opts.innerHTML='';say('شماره‌ت رو بنویس:');get('09...','tel',/^(\+98|0)9\d{9}$/,'شماره کامل نیست، دوباره ببین.')}],['✈️ آیدی تلگرام',()=>{opts.innerHTML='';say('آیدیت رو بنویس:');get('@username','text',/^@?[A-Za-z0-9_]{5,32}$/,'آیدی درست نیست، دوباره بنویس.')}],['نمی‌خوام',()=>{opts.innerHTML='';say('نمی‌خوام',1);say('کاملاً راحت باش 🌿');packs()}]])}
 function packs(){const out=ext>intro_;say(out?'تو برون‌گراتری؛ انرژی جمع بهت کمک می‌کنه. پیشنهاد من: کلاس مجازی آنلاین 👥':'تو درون‌گراتری؛ با سرعت خودت بهتر جلو می‌ری. پیشنهاد من: پکیج ویدیویی آماده 🎬');
 const A='🎬 پکیج ویدیویی آماده',B='👥 کلاس مجازی آنلاین',choose=p=>{pack=p;opts.innerHTML='';say(p,1);save();send();if(p.startsWith('ممنونم')){say('مرسی که وقت گذاشتی '+name+' 🌷 لقبت «'+nick+'» مال خودته. هر وقت خواستی برگرد.')}else{mood('wow','ایول! 🎉',5000);say('عالیه '+name+'! اولین قدم رو برداشتی 🎉');say(contact?(FORM.url?'به‌زودی باهات تماس می‌گیریم.':'(نسخه‌ی آزمایشی: ارسال هنوز فعال نیست.)'):'هر وقت خواستی '+(OWNER?'به '+OWNER+' پیام بده.':'به ما پیام بده.'))}btns([['از اول',()=>location.reload()]])};
 btns((out?[B,A]:[A,B]).concat('ممنونم، فعلاً علاقه‌ای ندارم').map((p,i)=>[i==0?p+' (پیشنهاد ما)':p,()=>choose(p)]))}
@@ -174,21 +205,39 @@ addEventListener('pagehide',send);
 /* زندگی خود نُتی */
 const FACTS=['می‌دونستی پیانو معمولاً ۸۸ کلید داره؟ 🎹','گیتار بیس معمولاً چهار سیم داره و یه اکتاو بم‌تر از گیتار کوک می‌شه.','اسمش «سه‌تار»ـه، ولی امروز چهار تا سیم داره! 😄','بتهوون سمفونی نهم رو وقتی تقریباً ناشنوا بود ساخت.','نت «لا» معمولاً روی ۴۴۰ هرتز کوک می‌شه.','سنتور رو با دو تا مضراب ظریف می‌زنن.','کمانچه رو ایستاده روی پا می‌ذارن و با آرشه می‌زنن.','هیپ‌هاپ تو دهه‌ی ۱۹۷۰ تو محله‌ی برانکس نیویورک شکل گرفت 🎤','بلوز از موسیقی سیاه‌پوستای جنوب آمریکا ریشه گرفته 🎷','تو پیانو چکش‌های کوچیک به سیم‌ها ضربه می‌زنن.','تنبک فقط با دست و انگشت‌ها هزار جور صدا می‌ده 🥁','تمرین کوتاهِ هر روز معمولاً از یه جلسه‌ی طولانی در هفته بهتره.'];
 let idleFrom=Date.now(),nextAct=0;
-function place(x,y){$('pet').style.left=x+'px';$('pet').style.bottom=y+'px';$('bub').style.left=Math.max(8,Math.min(x+60,innerWidth*.38))+'px';$('bub').style.bottom=(y+78)+'px'}
-function wander(msg){const x=8+rnd(Math.max(1,innerWidth-100)),y=10+rnd(Math.max(1,innerHeight*.55));place(x,y);mood('walk',msg,2300)}
-function awake(){const t=Date.now()-idleFrom;idleFrom=Date.now();nextAct=0;if(t>15000){place(10,10);mood('wow',V('back','اِ، برگشتی! 😍|آخیش، دلم تنگ شده بود!|ایول، ادامه بدیم!'))}}
+function place(x,y){const pet=$('pet'),b=$('bub'),right=x>innerWidth/2;pet.style.left=x+'px';pet.style.bottom=y+'px';b.style.bottom=(y+14)+'px';
+b.style.left=right?'auto':(x+96)+'px';b.style.right=right?(innerWidth-x+4)+'px':'auto';b.style.maxWidth=Math.max(150,(right?x:innerWidth-x-96)-14)+'px'}
+function wander(msg){const x=rnd(2)?8:Math.max(8,innerWidth-100);place(x,8);mood('walk',msg,2300)}
+function awake(){const t=Date.now()-idleFrom;idleFrom=Date.now();nextAct=0;if(t>15000){place(10,8);mood('wow',V('back','اِ، برگشتی! 😍|آخیش، دلم تنگ شده بود!|ایول، ادامه بدیم!'))}}
 ['pointerdown','keydown'].forEach(e=>addEventListener(e,awake,true));
 $('pet').onclick=()=>mood(V('tm','happy|wow|happy'),V('tap','قلقلکم اومد! 😂|جانم؟|بزن بریم، ادامه بده!|'+(name||'رفیق')+'، من طرفدارتم!|می‌خوای یه فکت بگم؟ صبر کن بی‌کار بشیم 😉'));
 setInterval(()=>{const now=Date.now();if(document.hidden||document.body.classList.contains('playing')){idleFrom=now;return}const t=now-idleFrom;if(t<12000||now<nextAct)return;nextAct=now+9000;
 if(t<22000)mood('bored',V('bo','هوووم... حوصله‌م سر رفت 🥱|کجایی؟ 👀|من هنوز اینجاما!|یه دکمه‌ای چیزی بزن دیگه 😅'),4000);
 else if(t<120000){if(coin())wander(V('wk','یه دوری بزنم 🚶|لا لا لا 🎶|ببینم اون طرف چه خبره'));else mood('happy',draw('fact',FACTS),7500)}
-else{place(10,10);mood('sleep','خخخ... پف 😴',8500)}},1000);
+else{place(10,8);mood('sleep','خخخ... پف 😴',8500)}},1000);
 /* گزارش‌ها و پنل ادمین (فقط همین مرورگر) */
 const KEY='saz-reports',reports=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
 function save(){const text=['📅 '+new Date().toLocaleString('fa-IR'),'اسم: '+name,'سن: '+fa(age),'تماس: '+(contact||'نداد'),'لقب: '+nick,'سبک: '+style,'ساز: '+inst,'شخصیت: '+(ext>intro_?'برون‌گرا':'درون‌گرا'),'پکیج: '+pack,rows.map(([n,v])=>n+' '+pct(v)).join(' | '),'پاسخ‌ها:',...log.filter(x=>x!='↳ '+contact)].join('\n');
 try{localStorage.setItem(KEY,JSON.stringify([text,...reports()].slice(0,200)))}catch(e){}}
 function admin(){chat.innerHTML='';opts.innerHTML='';const l=reports();say('🔐 پنل ادمین: '+fa(l.length)+' گزارش روی این دستگاه.');l.forEach(t=>say(t));
 let sure=false;btns([['📋 کپی همه',()=>{navigator.clipboard.writeText(l.join('\n\n———\n\n')).then(()=>say('کپی شد ✅')).catch(()=>say('کپی نشد؛ متن رو دستی انتخاب کن.'))}],['🗑 پاک کردن همه',()=>{if(!sure){sure=true;return say('برای پاک شدن، یه بار دیگه بزن.')}try{localStorage.removeItem(KEY)}catch(e){}say('پاک شد.')}],['خروج',()=>location.reload()]])}
+/* رنگ هر مرحله: آشنایی نارنجیِ گرم، سلیقه بنفشِ خلاق، آزمون آبی‌سبزِ متمرکز، نتیجه صورتیِ پرهیجان */
+function paint(p){const ph=p<30?0:p<60?1:p<100?2:3;if(document.querySelectorAll)document.querySelectorAll('.stages span').forEach((x,i)=>x.className=i==ph?'on':i<ph?'done':'');const r=document.documentElement;if(!r||!r.style.setProperty)return;const dark=typeof matchMedia=='function'&&matchMedia('(prefers-color-scheme: dark)').matches;
+const c=p<30?['#c2410c','#ffab76','#ffc94d']:p<60?['#6d3fd1','#bda6ff','#ff6b9d']:p<100?['#0f766e','#5eead4','#4f8cff']:['#be185d','#ff8fbd','#ffb020'];
+r.style.setProperty('--accent',c[dark?1:0]);r.style.setProperty('--warm',c[2])}
+/* نُتی زنده */
+if(document.querySelectorAll){paint(0);place(10,8);
+const bg=document.createElement('div');bg.className='bg';bg.innerHTML='<u></u><u></u>'+Array.from({length:14},(_, i)=>`<b style="left:${i*7+rnd(5)}%;font-size:${16+rnd(22)}px;animation-duration:${11+rnd(12)}s;animation-delay:-${rnd(20)}s">${'♪♫♬𝄞'.match(/./gu)[i%4]}</b>`).join('');document.body.append(bg);
+const pet=$('pet');let drag=null,moved=false;
+addEventListener('pointermove',e=>{const b=pet.getBoundingClientRect(),dx=e.clientX-b.x-44,dy=e.clientY-b.y-60,d=Math.hypot(dx,dy)||1;document.querySelectorAll('#pet .pu').forEach(x=>x.style.transform=`translate(${dx/d*2.5}px,${dy/d*3}px)`);
+if(drag){moved=moved||Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>8;if(moved){pet.style.transition=$('bub').style.transition='none';place(Math.max(0,Math.min(innerWidth-90,e.clientX-44)),Math.max(0,innerHeight-e.clientY-50));mood('wow',V('dg','وااای دارم پرواز می‌کنم! 🪁|آروم‌تر! 😆'),1200)}}},{passive:true});
+pet.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];moved=false});
+addEventListener('pointerup',()=>{if(drag){pet.style.transition=$('bub').style.transition='';drag=null;if(moved)setTimeout(()=>place(10,8),900)}});
+addEventListener('pointercancel',()=>drag=null);
+pet.addEventListener('click',e=>{if(moved){e.stopImmediatePropagation();return}notes(6)},true);
+function notes(n){const b=pet.getBoundingClientRect();for(let i=0;i<n;i++){const d=document.createElement('span');d.className='fly';d.textContent=['🎵','🎶','✨','💜'][rnd(4)];d.style.cssText=`left:${b.x+20+rnd(40)}px;top:${b.y+10}px;--x:${rnd(100)-50}px;animation-delay:${i*.08}s`;document.body.append(d);setTimeout(()=>d.remove(),2200)}}
+setInterval(()=>{if(document.hidden||pet.className)return;const a=['wave','hop','peek'][rnd(3)];mood(a,a=='wave'?V('wv','هِی! 👋|من اینجام 😊'):'',2000)},6500);
+setInterval(()=>{if(!document.hidden&&/dance|wow/.test(pet.className))notes(2)},700)}
 start();
 </script>
 </body>
